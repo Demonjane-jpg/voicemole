@@ -1,0 +1,49 @@
+# Functional update for Voicemole-Updated.exe
+
+The requested executable is `C:\Users\user\Desktop\voicemole\Voicemole-Updated.exe`. Its original artwork, window composition, navigation, tabs, control templates, and both themes are retained. The ten original visual resource/source files are locked by hashes in `artifacts/updated-implementation/design-source-hashes.json`. The main screen comparison against the original executable matched over 99.97% of pixels in both themes; the small difference was the truthful virtual-routing status. Existing technical expanders were retained because the user explicitly requested no redesign.
+
+The original executable is backed up as `artifacts/updated-implementation/Voicemole-Updated-before-functional-changes.exe`. The preceding complete source/worker checkpoint is `source-before-functional-changes.zip` in the same folder. No personal voice was approved, trained, activated, deleted, or replaced during implementation.
+
+## Use the existing screens
+
+- **Voice Library → Voice actions → Improve Voice**, or right-click the recording list, exposes Add More Recordings, Rescan All, Rescan selected, inclusion/exclusion, Review Dataset, Train Improved Version, version history, comparisons, activation, rollback, and resume. The main layout has no extra panels or buttons.
+- Existing **Analyze references** now performs full, resumable scans of every selected recording. Thirty-second acoustic/ASR windows and six-second speaker windows cover the full source rather than only a short excerpt. Progress reports recording coverage and remaining work. Failed recordings retain immutable failure evidence and stay in the remaining-work count.
+- Analysis revisions record source/prepared hashes, dependencies, intervals, timestamps, uncertainty, and findings. ASR has its own resumable, immutable revisions, word timing/confidence, measured pacing, and transcript-disagreement cues. Corrected transcripts and original audio are retained.
+- Exclusions and new/revoked findings invalidate dataset approval. Changed reviewed audio cannot reuse an old analysis or clip approval. Reference IDs link to source IDs, including legacy references created from dataset clips.
+- In **Review sources + clips**, right-click a clip to classify a reviewed breath, whisper, laugh, sigh, or other nonverbal clip. This preserves prior corrected words separately and requires explicit approval again. Returning to speech restores those words. Conversion can use approved nonverbal clips alongside speech; TTS retains them outside text-conditioned training and reports the exclusion. No words are invented.
+- The existing Train/resume actions can resume a compatible unfinished run. **Train Improved Version** creates a new run. **Resume interrupted training** explicitly resumes the saved contract. **Train from base model** is an explicit menu choice; base-model training is disclosed before starting. Incompatible parents fail with guidance.
+- Every new run freezes approved audio copies, source splits, weights, profile/configuration, parent hashes, trainer/sampling versions, and parent-weight copies. Current exclusions/review permissions are checked even when resuming a previously frozen request. Optimizer state is resumed only for the same compatible run. Existing checkpoints and immutable exports remain available.
+- Version history, progress, completion/failure/cancellation state, comparisons, activation, and rollback persist. Comparison uses identical held-out audio/text and a fixed seed; offline fast-model comparisons use fixed processing blocks rather than different auto-calibrated blocks. Activation and rollback require stopped audio. The existing separate trained-preview action is retained.
+- Live feedback remains opt-in and in memory. Snapshot buffers and CPU work queues are bounded; contention/overload drops feedback, and target preparation/request execution have timeouts. Analysis never changes audio settings or automatically saves/imports live samples.
+
+## Measured audio and analysis evidence
+
+`tests/benchmark_pipeline.py` uses a copied, frozen **titan 2** benchmark profile and generic synthetic held-out speech. It captures native file input, native C# capture resampling/gain, preprocessing, 16 kHz encoder windows, native model windows, SOLA/crossfade stages, source-detail mixing, native C# output DSP, and both software routing sinks. Context/overlap windows are explicitly distinguished from an assembled timeline. It records model/configuration hashes, rates, frame positions, clipping, boundary steps, spectra, tails, and timing.
+
+| Eight-second passage | Fast model | Larger model |
+| --- | ---: | ---: |
+| Output frames before limiter flush | 388,800 | 388,800 |
+| Expected frames, including nominal context | 388,800 | 388,800 |
+| Clipped samples after output DSP | 0 | 0 |
+| Independent 4× reconstructed peak | 0.87398 | 0.87942 |
+| Inference p95 in this diagnostic run | 166.9 ms | 352.9 ms |
+
+The software headphone and virtual-route sinks received the same native DSP samples. Aligned, RMS-matched detail-on/off comparisons share exactly the same model output and SOLA timing. Separate preprocessing bypasses and a studio/live comparison are also retained. Studio uses 25 diffusion steps and different preprocessing, so that comparison is not a single-variable quality verdict. Results and WAVs are under `artifacts/updated-benchmark/fast/` and `artifacts/updated-benchmark/realism/`; matched files are in each folder's `data/comparisons/`.
+
+All five benchmark originals received complete acoustic and ASR coverage: **379.44 seconds**, with **293.96 seconds** of estimated active audio. Results are under `artifacts/updated-scan/`. These are diagnostic copies; they did not approve sources or modify the profile.
+
+A real CPU speaker-analysis fault was traced to this installed PyTorch runtime's parallel CPU reductions. With two threads, filterbank mean error against NumPy reached **410.21**, corrupting the model's input and overflowing its output norm. One-thread execution reduced the measured mean error to **0.00000125**. Model directions then agreed across repeated runs and CPU backends (cosine greater than **0.99999999999**), and float32/float64 traces agreed. The fix applies only to the separate CPU analyzer; GPU conversion and training are unchanged. A per-window numeric guard withholds speaker evidence if the reduction check fails. An injected faulty reduction verified this fallback.
+
+Analyzer **voicemole-acoustic-7** creates new immutable revisions, preserving earlier unavailable evidence. The corrected full rescan produced usable speaker estimates for **65 of 66 windows** across all five benchmark originals. One window remains unavailable, and two recordings retain possible speaker/style-change findings requiring listening and review. None were approved. These are consistency estimates, not identity verification. The installed-model integration test is `tests/check_cpu_speaker_runtime.py`; measured evidence is `artifacts/updated-implementation/continuation/cpu-speaker-validation.json`, with full layer traces in the same folder. Older failed-run evidence remains available under `artifacts/updated-implementation/*speaker*evidence.json`.
+
+## Validation boundaries
+
+Native feature/theme tests use isolated stores. Picker/model/playback/installer calls are substituted in the UI feature harness; actual workers and GPU paths have separate evidence. Native tests cover resampling at 16/44.1/48/96 kHz, gain/DSP continuity, quiet tails, clipping, failure silence, recording completion, and analyzer contention. Regression tests cover full/resumable scan coverage, immutable failures/ASR, invalidated approvals, nonverbal admission, frozen training copies, parent hashes, resume contracts, version persistence, and activation/rollback.
+
+Synthetic GPU training evidence under `artifacts/updated-implementation/training-evidence.json` exercises new runs, same-run resume, immutable exports, and a new optimizer run from saved compatible parent weights. It uses a separate generated dataset under `artifacts/ut/`; no personal recordings are trained. Final check counts, executable hash, preservation checks, and visual comparison results are recorded in `artifacts/updated-implementation/validation.json`.
+
+A real eight-second paced GPU conversion plus CPU feedback test preserved **384,000 captured frames and 388,800 delivered frames including context**, with two feedback snapshots. It used software sinks, not the physical microphone/headphones. The final calibrated block was 460 ms, with inference p95 431.5 ms during that run. These are processing observations, not measured microphone-to-Discord latency. Calibration and inference timing vary with system load.
+
+Final validation passed **66 core/media integration checks, 43 native audio checks, 84 Python tests, 163 UI feature checks (115 button actions), 42 theme checks, and 49 GPU/CPU audio checks**. The executable was rebuilt after correcting input validation so an invalid training step count fails before any base-model confirmation or profile bookkeeping. The final executable and the published single-file artifact have identical SHA-256 hashes. Personal `voices.json` and `settings.json` remain byte-identical to their pre-change snapshots.
+
+No human listening assessment was performed. The samples investigate stages and preserve measurable tails; they do not establish improved naturalness, target identity, verified breaths, pronunciation quality, or superiority to another product. Physical microphone/headphone/virtual-cable behavior, receiving-app configuration, display scaling on physical screens, and user listening remain acceptance checks. Pronunciation, emotion, verified nonverbal labels, and compression history are unavailable or explicit review cues. NU1900 warnings reflect an unavailable NuGet vulnerability feed; pinned cached dependencies were used.

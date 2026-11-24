@@ -1,0 +1,10 @@
+.runtime/
+data/
+artifacts/
+**/bin/
+**/obj/
+**/__pycache__/
+.venv*/
+*.user
+/Voicemole*.exe
+.pytest_cache/

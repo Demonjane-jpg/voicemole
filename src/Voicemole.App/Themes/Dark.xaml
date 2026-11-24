@@ -1,0 +1,32 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <SolidColorBrush x:Key="PanelBrush" Color="#0D091C"/><SolidColorBrush x:Key="InputBrush" Color="#0A0815"/>
+ <SolidColorBrush x:Key="InkBrush" Color="#F3EDFF"/><SolidColorBrush x:Key="MutedBrush" Color="#C0AFE4"/>
+ <SolidColorBrush x:Key="LineBrush" Color="#805BB5"/><SolidColorBrush x:Key="AccentBrush" Color="#C69AFF"/>
+ <LinearGradientBrush x:Key="AccentFillBrush" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#A776EB" Offset="0"/><GradientStop Color="#63308F" Offset=".45"/><GradientStop Color="#241135" Offset="1"/></LinearGradientBrush><SolidColorBrush x:Key="AccentInkBrush" Color="#FFFFFF"/>
+ <SolidColorBrush x:Key="AccentSoftBrush" Color="#2A1B3E"/><SolidColorBrush x:Key="InsetBrush" Color="#453048"/>
+ <SolidColorBrush x:Key="HoverBrush" Color="#2D2041"/><SolidColorBrush x:Key="PressedBrush" Color="#422859"/>
+ <SolidColorBrush x:Key="SelectionBrush" Color="#543775"/><SolidColorBrush x:Key="WarningBrush" Color="#FF98B6"/>
+ <SolidColorBrush x:Key="TitleInkBrush" Color="#FAD8EF"/><SolidColorBrush x:Key="TrackBrush" Color="#30223F"/>
+ <SolidColorBrush x:Key="HeroRibbonBrush" Color="#D2110A19"/><SolidColorBrush x:Key="LogoOutlineBrush" Color="#633054"/>
+ <SolidColorBrush x:Key="HeroInkBrush" Color="#F5A0D9"/><Color x:Key="LogoShadowColor">#F34BB0</Color>
+ <LinearGradientBrush x:Key="BackdropBrush" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#0C0913" Offset="0"/><GradientStop Color="#171023" Offset="0.6"/><GradientStop Color="#0D101F" Offset="1"/></LinearGradientBrush>
+ <LinearGradientBrush x:Key="TitleBrush" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#322044" Offset="0"/><GradientStop Color="#1E152C" Offset="1"/></LinearGradientBrush>
+ <LinearGradientBrush x:Key="ButtonBrush" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#613394" Offset="0"/><GradientStop Color="#2D184F" Offset=".45"/><GradientStop Color="#170D2A" Offset="1"/></LinearGradientBrush>
+ <LinearGradientBrush x:Key="LogoBrush" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#FFFFFF" Offset="0"/><GradientStop Color="#AC9CBD" Offset="0.28"/><GradientStop Color="#FFF7FF" Offset="0.45"/><GradientStop Color="#654A72" Offset="0.5"/><GradientStop Color="#EB9DD4" Offset="0.72"/><GradientStop Color="#FDF1FF" Offset="1"/></LinearGradientBrush>
+ <LinearGradientBrush x:Key="GlassBrush" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#F30E091D" Offset="0"/><GradientStop Color="#E50B0818" Offset="1"/></LinearGradientBrush>
+ <LinearGradientBrush x:Key="HeroPanelBrush" StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#1C112D" Offset="0"/><GradientStop Color="#35205A" Offset="0.5"/><GradientStop Color="#130C24" Offset="1"/></LinearGradientBrush>
+ <RadialGradientBrush x:Key="HeroGlowBrush"><GradientStop Color="#6BE057B9" Offset="0"/><GradientStop Color="#0014101D" Offset="1"/></RadialGradientBrush>
+ <SolidColorBrush x:Key="NavSelectedBrush" Color="#57258D"/>
+ <SolidColorBrush x:Key="MicPanelBrush" Color="#302144"/>
+ <SolidColorBrush x:Key="OutputPanelBrush" Color="#1D2B43"/>
+ <SolidColorBrush x:Key="HeartPanelBrush" Color="#194349"/>
+ <SolidColorBrush x:Key="StarPanelBrush" Color="#45314F"/>
+ <SolidColorBrush x:Key="ProfilePanelBrush" Color="#14101F"/>
+ <SolidColorBrush x:Key="PlayfulEdgeBrush" Color="#8662B8"/>
+ <SolidColorBrush x:Key="MeterOutputBrush" Color="#88C3FA"/>
+<SolidColorBrush x:Key="HighlightBrush" Color="#60E9D4FF"/>
+<ImageBrush x:Key="DesktopImageBrush" ImageSource="/Assets/cosmic-background-v2.png" Stretch="UniformToFill"/>
+ <CroppedBitmap x:Key="BrandImage" SourceRect="0,0,720,114"><CroppedBitmap.Source><BitmapImage UriSource="/Assets/cosmic-reference-v2.png"/></CroppedBitmap.Source></CroppedBitmap>
+<SolidColorBrush x:Key="EmptyBrush" Color="Transparent"/>
+<system:String xmlns:system="clr-namespace:System;assembly=mscorlib" x:Key="ThemeGlyph">☀</system:String>
+<BitmapImage x:Key="ReferenceImage" UriSource="/Assets/cosmic-clean-v4.png"/><SolidColorBrush x:Key="DisabledSkinBrush" Color="#850A0815"/></ResourceDictionary>
